@@ -24,7 +24,7 @@ A Neovim plugin that integrates GitLab LSP with OAuth device flow authentication
 
 ```lua
 {
-  'yourusername/gitlab-lsp.nvim',
+  'tachyons-gitlab/gitlab-lsp',
   dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('gitlab-lsp').setup({
@@ -41,7 +41,7 @@ A Neovim plugin that integrates GitLab LSP with OAuth device flow authentication
 
 ```lua
 use {
-  'yourusername/gitlab-lsp.nvim',
+  'tachyons-gitlab/gitlab-lsp',
   requires = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('gitlab-lsp').setup()
@@ -53,8 +53,8 @@ use {
 
 ```bash
 # Clone the repository
-git clone https://gitlab.com/yourusername/gitlab-lsp.nvim.git \
-  ~/.local/share/nvim/site/pack/plugins/start/gitlab-lsp.nvim
+git clone https://gitlab.com/tachyons-gitlab/gitlab-lsp.git \
+  ~/.local/share/nvim/site/pack/plugins/start/gitlab-lsp
 
 # Install plenary.nvim if not already installed
 git clone https://github.com/nvim-lua/plenary.nvim.git \
