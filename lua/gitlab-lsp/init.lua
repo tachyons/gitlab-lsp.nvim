@@ -143,23 +143,23 @@ local function device_authorization()
   })
 
   -- Debug output
-  vim.notify(string.format(
-    'Device Authorization Response:\nStatus: %s\nBody: %s',
-    response.status,
-    response.body
-  ), vim.log.levels.DEBUG)
-
-  if response.status ~= 200 then
-    vim.notify(
-      string.format(
-        'Failed to start device authorization\nStatus Code: %s\nResponse: %s',
-        response.status,
-        response.body
-      ),
-      vim.log.levels.ERROR
-    )
-    return nil
-  end
+  -- vim.notify(string.format(
+  --   'Device Authorization Response:\nStatus: %s\nBody: %s',
+  --   response.status,
+  --   response.body
+  -- ), vim.log.levels.DEBUG)
+  --
+  -- if response.status ~= 200 then
+  --   vim.notify(
+  --     string.format(
+  --       'Failed to start device authorization\nStatus Code: %s\nResponse: %s',
+  --       response.status,
+  --       response.body
+  --     ),
+  --     vim.log.levels.ERROR
+  --   )
+  --   return nil
+  -- end
 
   local ok, decoded = pcall(json.decode, response.body)
   if not ok then

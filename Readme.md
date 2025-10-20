@@ -23,8 +23,8 @@ A Neovim plugin that integrates GitLab LSP with OAuth device flow authentication
 ### Using [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
-{
-  'tachyons-gitlab/gitlab-lsp',
+return {
+  'https://gitlab.com/tachyons-gitlab/gitlab-lsp',
   dependencies = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('gitlab-lsp').setup({
@@ -37,11 +37,22 @@ A Neovim plugin that integrates GitLab LSP with OAuth device flow authentication
 }
 ```
 
+Alternative shorter format:
+```lua
+{
+  'gitlab.com/tachyons-gitlab/gitlab-lsp',
+  dependencies = { 'nvim-lua/plenary.nvim' },
+  config = function()
+    require('gitlab-lsp').setup()
+  end
+}
+```
+
 ### Using [packer.nvim](https://github.com/wbthomason/packer.nvim)
 
 ```lua
 use {
-  'tachyons-gitlab/gitlab-lsp',
+  'https://gitlab.com/tachyons-gitlab/gitlab-lsp',
   requires = { 'nvim-lua/plenary.nvim' },
   config = function()
     require('gitlab-lsp').setup()
@@ -266,6 +277,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 💬 Support
 
-- For plugin issues: [Open an issue](https://gitlab.com/yourusername/gitlab-lsp.nvim/-/issues)
+- For plugin issues: [Open an issue](https://gitlab.com/tachyons-gitlab/gitlab-lsp/-/issues)
 - For GitLab LSP issues: [GitLab LSP Issues](https://gitlab.com/gitlab-org/editor-extensions/gitlab-lsp/-/issues)
 - For GitLab Duo support: [GitLab Documentation](https://docs.gitlab.com/ee/user/project/repository/code_suggestions/)
