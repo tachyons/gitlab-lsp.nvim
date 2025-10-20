@@ -10,6 +10,7 @@ A Neovim plugin that integrates GitLab LSP with OAuth device flow authentication
 - 🎯 **Multi-language Support** - Works with Ruby, Go, JavaScript, TypeScript, Rust, Lua, Python, and more
 - 💾 **Token Persistence** - Authenticate once, works across sessions
 - 🛠️ **Easy Configuration** - Works out of the box with sensible defaults
+- 🔌 **Completion Engine Integration** - Works seamlessly with nvim-cmp, blink.cmp, and native LSP completion
 
 ## 📋 Requirements
 
@@ -93,6 +94,94 @@ require('gitlab-lsp').setup()
    - Authorize the application
 
 4. **Start coding!** The LSP will automatically start and provide code suggestions
+
+## 💡 Completion Engine Integration
+
+### Using with blink.cmp
+
+[blink.cmp](https://github.com/saghen/blink.cmp) works automatically with GitLab LSP. Simply install both:
+
+```lua
+return {
+  {
+    'https://gitlab.com/tachyons-gitlab/gitlab-lsp',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    config = function()
+      require('gitlab-lsp').setup()
+    end
+  },
+  {
+    'saghen/blink.cmp',
+    dependencies = 'rafamadriz/friendly-snippets',
+    version = 'v0.*',
+    opts = {
+      keymap = { preset = 'default' },
+      appearance = {
+        use_nvim_cmp_as_default = true,
+        nerd_font_variant = 'mono'
+      },
+      sources = {
+        default = { 'lsp', 'path', 'snippets', 'buffer' },
+      },
+    },
+  }
+}
+```
+
+### Using with nvim-cmp
+
+```lua
+return {
+  {
+    'https://gitlab.com/tachyons-gitlab/gitlab-lsp',
+    dependencies = { 'nvim-lua/plenary.nvim' },
+    config = function()
+      require('gitlab-lsp').setup()
+    end
+  },
+  {
+    'hrsh7th/nvim-cmp',
+    dependencies = {
+      'hrsh7th/cmp-nvim-lsp',
+      'hrsh7th/cmp-buffer',
+      'hrsh7th/cmp-path',
+    },
+    config = function()
+      local cmp = require('cmp')
+      cmp.setup({
+        sources = cmp.config.sources({
+          { name = 'nvim_lsp' },
+          { name = 'buffer' },
+          { name = 'path' },
+        }),
+        mapping = cmp.mapping.preset.insert({
+          ['<C-Space>'] = cmp.mapping.complete(),
+          ['<CR>'] = cmp.mapping.confirm({ select = true }),
+        }),
+      })
+    end
+  }
+}
+```
+
+### Using Native LSP Completion
+
+GitLab LSP works with Neovim's built-in completion. Enable it with:
+
+```lua
+-- In your init.lua
+vim.opt.completeopt = {'menu', 'menuone', 'noselect'}
+
+-- Trigger completion manually with <C-x><C-o> in insert mode
+-- Or set up automatic completion
+vim.api.nvim_create_autocmd('TextChangedI', {
+  pattern = '*',
+  callback = function()
+    if vim.fn.pumvisible() == 0 then
+      vim.fn.feedkeys(vim.api.nvim_replace_termcodes('<C-x><C-o>', true, true, true), 'n')
+    end
+  end
+})
 
 ## ⚙️ Configuration
 
