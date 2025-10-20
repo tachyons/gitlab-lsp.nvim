@@ -1,0 +1,102 @@
+*gitlab-lsp.txt*    GitLab LSP with OAuth Device Flow for Neovim
+
+==============================================================================
+CONTENTS                                                *gitlab-lsp-contents*
+
+    1. Introduction ..................... |gitlab-lsp-introduction|
+    2. Requirements ..................... |gitlab-lsp-requirements|
+    3. Installation ..................... |gitlab-lsp-installation|
+    4. Configuration .................... |gitlab-lsp-configuration|
+    5. Commands ......................... |gitlab-lsp-commands|
+    6. Functions ........................ |gitlab-lsp-functions|
+    7. License .......................... |gitlab-lsp-license|
+
+==============================================================================
+1. INTRODUCTION                                     *gitlab-lsp-introduction*
+
+gitlab-lsp.nvim is a Neovim plugin that integrates GitLab LSP with OAuth
+device flow authentication, providing seamless GitLab Duo code suggestions.
+
+==============================================================================
+2. REQUIREMENTS                                     *gitlab-lsp-requirements*
+
+- Neovim >= 0.11.0
+- plenary.nvim
+- Node.js and npm/npx
+- GitLab account with Duo Pro/Enterprise license
+
+==============================================================================
+3. INSTALLATION                                     *gitlab-lsp-installation*
+
+Using lazy.nvim: >
+    {
+      'yourusername/gitlab-lsp.nvim',
+      dependencies = { 'nvim-lua/plenary.nvim' },
+      config = function()
+        require('gitlab-lsp').setup()
+      end
+    }
+<
+
+==============================================================================
+4. CONFIGURATION                                   *gitlab-lsp-configuration*
+
+Default configuration: >
+    require('gitlab-lsp').setup({
+      gitlab_url = "https://gitlab.com",
+      client_id = "...",
+      scopes = "api",
+      token_file = vim.fn.stdpath('data') .. '/gitlab_oauth_token.json',
+      filetypes = { "ruby", "go", "javascript", "typescript", "rust", 
+                    "lua", "python" },
+      stream_code_generations = false,
+      enable_secret_redaction = true,
+      log_level = "info",
+    })
+<
+
+==============================================================================
+5. COMMANDS                                             *gitlab-lsp-commands*
+
+:GitLabAuth                                                     *:GitLabAuth*
+    Start OAuth device flow authentication
+
+:GitLabTokenInfo                                           *:GitLabTokenInfo*
+    Display token status and expiration time
+
+:GitLabRefreshToken                                     *:GitLabRefreshToken*
+    Manually refresh the access token
+
+:GitLabStart                                                   *:GitLabStart*
+    Manually start the LSP server
+
+:GitLabLogout                                                 *:GitLabLogout*
+    Remove stored token and stop LSP
+
+==============================================================================
+6. FUNCTIONS                                           *gitlab-lsp-functions*
+
+gitlab-lsp.setup({opts})                              *gitlab-lsp.setup()*
+    Initialize the plugin with optional configuration.
+    
+    Parameters: ~
+        {opts} (table|nil) Configuration options
+
+gitlab-lsp.authenticate()                        *gitlab-lsp.authenticate()*
+    Start OAuth device flow authentication process.
+
+gitlab-lsp.start_lsp()                              *gitlab-lsp.start_lsp()*
+    Start the GitLab LSP server.
+
+gitlab-lsp.logout()                                    *gitlab-lsp.logout()*
+    Remove authentication token and stop LSP.
+
+gitlab-lsp.token_info()                            *gitlab-lsp.token_info()*
+    Display information about the current token.
+
+==============================================================================
+7. LICENSE                                               *gitlab-lsp-license*
+
+MIT License. See LICENSE file for details.
+
+vim:tw=78:ts=8:ft=help:norl:
