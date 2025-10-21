@@ -67,11 +67,11 @@ local function refresh_access_token(refresh_token)
   })
 
   -- Debug output
-  vim.notify(string.format(
-    'Token Refresh Response:\nStatus: %s\nBody: %s',
-    response.status,
-    response.body
-  ), vim.log.levels.DEBUG)
+  -- vim.notify(string.format(
+  --   'Token Refresh Response:\nStatus: %s\nBody: %s',
+  --   response.status,
+  --   response.body
+  -- ), vim.log.levels.DEBUG)
 
   if response.status ~= 200 then
     vim.notify(
@@ -194,11 +194,11 @@ local function poll_for_token(device_code, interval)
     })
 
     -- Debug output
-    vim.notify(string.format(
-      'Token Poll Response:\nStatus: %s\nBody: %s',
-      response.status,
-      response.body
-    ), vim.log.levels.DEBUG)
+    -- vim.notify(string.format(
+    --   'Token Poll Response:\nStatus: %s\nBody: %s',
+    --   response.status,
+    --   response.body
+    -- ), vim.log.levels.DEBUG)
 
     local ok, body = pcall(json.decode, response.body)
     if not ok then
